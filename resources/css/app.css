@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+| Phong cách lấy cảm hứng từ arduino.cc: teal #008184, nền xám-xanh nhạt, Open Sans đậm,
+| nhãn nhỏ dùng Roboto Mono viết hoa, nút bo tròn dạng viên thuốc.
+| Chỉ cần đổi các biến dưới đây là đổi màu toàn site (kể cả trang admin).
+*/
+@theme {
+    --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-brand-50: #f1f7f7;
+    --color-brand-100: #dbeeee;
+    --color-brand-500: #00979d;
+    --color-brand-600: #008184;
+    --color-brand-700: #006d70;
+    --color-brand-800: #005c5f;
+    --color-brand-900: #003f41;
+
+    /* Dải xám ngả xanh thay cho slate mặc định, để chữ, viền và nền đồng tông với teal. */
+    --color-slate-50: #f4f8f8;
+    --color-slate-100: #ecf1f1;
+    --color-slate-200: #dae3e3;
+    --color-slate-300: #c9d2d2;
+    --color-slate-400: #95a4a6;
+    --color-slate-500: #7f8d8f;
+    --color-slate-600: #4e5b61;
+    --color-slate-700: #374146;
+    --color-slate-800: #252d31;
+    --color-slate-900: #171e21;
+}
+
+@layer base {
+    body {
+        letter-spacing: 0.01em;
+    }
+    h1, h2, h3 {
+        letter-spacing: 0.02em;
+    }
+}
+
+/* Tailwind v4: class tự định nghĩa muốn dùng lại bằng @apply phải khai báo bằng @utility. */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-bold tracking-wider uppercase transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+}
+@utility btn-secondary {
+    @apply btn border border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white;
+}
+@utility btn-light {
+    @apply btn border border-white bg-transparent text-white hover:bg-white hover:text-slate-900;
+}
+@utility label-mono {
+    @apply font-mono text-[11px] font-medium tracking-[0.12em] uppercase;
+}
+@utility form-label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+}
+@utility form-input {
+    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+}
+@utility form-error {
+    @apply mt-1.5 text-sm text-red-600;
+}
+
+@layer components {
+    /* Mô tả sản phẩm (HTML đã lọc). Thay cho plugin typography để không thêm thư viện. */
+    .rich-content {
+        @apply space-y-3 text-[15px] leading-relaxed text-slate-700;
+    }
+    .rich-content h1, .rich-content h2, .rich-content h3, .rich-content h4 {
+        @apply mt-6 font-semibold text-slate-900;
+    }
+    .rich-content h2 { @apply text-xl; }
+    .rich-content h3 { @apply text-lg; }
+    .rich-content ul { @apply list-disc space-y-1 pl-6; }
+    .rich-content ol { @apply list-decimal space-y-1 pl-6; }
+    .rich-content a { @apply text-brand-700 underline; }
+    .rich-content strong { @apply font-semibold text-slate-900; }
+    .rich-content table { @apply w-full border-collapse text-sm; }
+    .rich-content th, .rich-content td { @apply border border-slate-200 px-3 py-2 text-left align-top; }
+    .rich-content th { @apply bg-slate-50 font-semibold; }
+    .rich-content blockquote { @apply border-l-4 border-brand-500 bg-brand-50 px-4 py-2; }
+}

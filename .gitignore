@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------
+# Thư viện cài bằng composer / npm (cài lại bằng composer install, npm install)
+# ---------------------------------------------------------------
+/vendor
+/node_modules
+
+# ---------------------------------------------------------------
+# Cấu hình và bí mật (chỉ commit .env.example)
+# ---------------------------------------------------------------
+.env
+.env.backup
+.env.production
+.env.*.local
+/auth.json
+/storage/*.key
+
+# ---------------------------------------------------------------
+# File sinh ra khi build / chạy (tạo lại bằng npm run build, php artisan storage:link)
+# ---------------------------------------------------------------
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+/storage/pail
+/coverage
+.phpunit.result.cache
+/.phpunit.cache
+*.log
+
+# ---------------------------------------------------------------
+# Dữ liệu và ảnh lấy từ hshop.vn: chỉ dùng local, không đưa lên repo public
+# (tải lại bằng php artisan hshop:scrape, nạp bằng php artisan db:seed)
+# ---------------------------------------------------------------
+/storage/app/scraped
+/storage/app/public/products
+
+# ---------------------------------------------------------------
+# File của công cụ AI (agent, hướng dẫn, skill, MCP)
+# ---------------------------------------------------------------
+/.claude/
+/.agents/
+/.ai/
+/.codex/
+/.cursor/
+/.windsurf/
+/.junie/
+/.gemini/
+/.continue/
+/.aider*
+/.mcp.json
+/CLAUDE.md
+/CLAUDE.local.md
+/AGENTS.md
+/GEMINI.md
+/.cursorrules
+/.clinerules
+/.windsurfrules
+/.github/copilot-instructions.md
+/boost.json
+
+# ---------------------------------------------------------------
+# Editor, IDE và hệ điều hành
+# ---------------------------------------------------------------
+/.idea
+/.vscode
+/.zed
+/.nova
+/.fleet
+.phpactor.json
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+Homestead.json
+Homestead.yaml
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
